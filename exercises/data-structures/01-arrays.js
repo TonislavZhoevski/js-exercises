@@ -1,7 +1,7 @@
 function analyzeNumbers(numbers) {
   let evenTotal = 0;
-  let greaterThanFiveCount = 0;
-  let greaterThanFiveTotal = 0;
+  let greaterThanFiveUpToTenCount = 0;
+  let greaterThanTenTotal = 0;
 
   for (let i = 0; i < numbers.length; i++) {
     let number = numbers[i];
@@ -10,16 +10,19 @@ function analyzeNumbers(numbers) {
       evenTotal += number;
     }
 
-    if (number > 5) {
-      greaterThanFiveCount++;
-      greaterThanFiveTotal += number;
+    if (number >= 5 && number <= 10) {
+      greaterThanFiveUpToTenCount++;
+    }
+
+    if (number > 10) {
+      greaterThanTenTotal += number;
     }
   }
 
-  return [evenTotal, greaterThanFiveCount, greaterThanFiveTotal];
+  return [evenTotal, greaterThanFiveUpToTenCount, greaterThanTenTotal];
 }
 
-const result = analyzeNumbers([2, 8, 3, 10, 5]);
+const result = analyzeNumbers([4, 8, 12, 3, 7]);
 console.log(result[0]);
 console.log(result[1]);
 console.log(result[2]);
