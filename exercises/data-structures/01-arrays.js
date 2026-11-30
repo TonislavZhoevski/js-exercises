@@ -1,26 +1,30 @@
-function analyzeNumbers(numbers) {
-  let everyOddsTotal = 0;
-  let lessOrEqualThanSixCount = 0;
-  let moduloFiveArray = [];
+function categorizeNumbers(numbers) {
+  let smallThanFiveNumsCount = 0;
+  let betweenFiveAndTwelveNumsCount = 0;
+  let greaterThanTwelveNumsTotal = 0;
 
   for (let i = 0; i < numbers.length; i++) {
     let number = numbers[i];
 
-    if (number % 2 !== 0) {
-      everyOddsTotal += number;
+    if (number < 5) {
+      smallThanFiveNumsCount++;
+    } else if (number >= 5 && number <= 12) {
+      betweenFiveAndTwelveNumsCount++;
     }
 
-    if (number <= 6) {
-      lessOrEqualThanSixCount++;
-    }
-
-    if (number % 5 === 0) {
-      moduloFiveArray.push(number);
+    if (number > 12) {
+      greaterThanTwelveNumsTotal += number;
     }
   }
-  return [everyOddsTotal, lessOrEqualThanSixCount, moduloFiveArray];
+
+  return [
+    smallThanFiveNumsCount,
+    betweenFiveAndTwelveNumsCount,
+    greaterThanTwelveNumsTotal,
+  ];
 }
-const result = analyzeNumbers([5, 6, 7]);
+
+const result = categorizeNumbers([5, 12, 13]);
 
 console.log(result[0]);
 console.log(result[1]);
