@@ -2,7 +2,7 @@ function sumUntilLimit(numbers, limit) {
   let sum = 0;
   let i = 0;
 
-  while (sum < limit && i < numbers.length) {
+  while (i < numbers.length && sum + numbers[i] <= limit) {
     sum += numbers[i];
     i++;
   }
