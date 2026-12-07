@@ -10,7 +10,7 @@ function sumUntilLimit(numbers, limit) {
   return [sum, i];
 }
 
-const result = sumUntilLimit([5, 8, 3, 9, 4], 20);
+const result = sumUntilLimit([10, 10, 5], 20);
 
 console.log(result[0]);
 console.log(result[1]);
